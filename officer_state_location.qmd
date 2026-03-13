@@ -1,0 +1,54 @@
+---
+title: "officer_state_location"
+format: html
+---
+
+```{r}
+library(tigris)
+library(sf)
+library(dplyr)
+library(ggplot2)
+library(usmap)
+```
+
+```{r}
+
+# reads the csv file after downloading data from google drive and putting into data folder
+california_states = read_csv("data/california_dummy_data.csv")
+officer_states_info = read_csv("data/all_states_dummy_data.csv")
+
+# download the california ZIP polygons -> limitation in 2010
+ca_zips <-zctas(state = "CA", cb = FALSE, year = 2010)
+
+# changing zip codes to numeric values
+ca_zips$zipcode = as.numeric(ca_zips$ZCTA5CE10)
+
+# combine zipcode dataset with california officer dataset 
+ca_map_info <- ca_zips %>%
+  left_join(california_states, by = "zipcode")
+```
+
+```{r}
+
+# plot the us map with all states 
+plot_usmap(data=officer_states_info, values="officer", labels = TRUE) +
+  theme(legend.box.margin = margin(r = 45)) +
+  labs(title = "U.S. States Heat Map With Gift Officers Per State")
+  #theme(panel.background=element_blank())
+
+# saves the image into output folder
+ggsave("images/dummy_us_states.png", width = 20, height = 10, units="in", bg = "white")
+```
+
+```{r}
+# ploting California map
+
+ggplot(data = ca_map_info) +
+  geom_sf(aes(fill = officer), color = "black", size = 0.1) +
+  theme_void() +
+  labs(title = "California Heat Map From ZipCodes")
+
+# saves the image into the images folder
+ggsave('images/dummy_california_map.png', bg = "white")
+
+```
