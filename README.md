@@ -12,7 +12,8 @@ This repository is for the DataSquad project on mapping Gift Officers in the Uni
     *  **IN RSTUDIO** File -> New Project -> Version Control -> Git -> paste the repository url into  "Repository URL"
 3. Run officer_state_location.qmd
    * All the code for this project resides in this file. To run this file make sure you have installed all the libraries, then find the run button and click "Run All Chunks Below"
-   * You can see the generated graphs.
+   * You an install packages via : install.packages("library_name") in the console.
+        * You may have to install all of these packages before running the file: tigris, sf, dplyr, ggplot2, usmap, readr
 
 ## Data
 
